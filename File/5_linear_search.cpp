@@ -1,0 +1,24 @@
+#include <iostream>
+
+int linearSearch(const int values[], int size, int target) {
+    for (int i = 0; i < size; ++i) {
+        if (values[i] == target) return i;
+    }
+    return -1;
+}
+
+int main() {
+    int values[100], size, target;
+    std::cout << "Number of elements (1-100): ";
+    std::cin >> size;
+    if (size < 1 || size > 100) return 1;
+    std::cout << "Enter " << size << " elements: ";
+    for (int i = 0; i < size; ++i) std::cin >> values[i];
+    std::cout << "Enter value to find: ";
+    std::cin >> target;
+
+    int index = linearSearch(values, size, target);
+    if (index == -1) std::cout << "Not found.\n";
+    else std::cout << "Found at index " << index << ".\n";
+    return 0;
+}

@@ -1,0 +1,89 @@
+#include <iostream>
+
+struct node {
+    int val;
+    node* left;
+    node* right;
+
+    node(int value) : val(value), left(nullptr), right(nullptr) {}
+};
+
+class BinaryTree {
+    node* root;
+
+public:
+    BinaryTree() : root(nullptr) {}
+
+
+    void setRoot(int value) {
+        if (root == nullptr) {
+            root = new node(value);
+        }
+    }
+
+    node* find(node* current, int target) {
+        if (current == nullptr) {
+            return nullptr;
+        }
+        if (current->val == target) {
+            return current;
+        }
+
+        node* found = find(current->left, target);
+        if (found != nullptr) {
+            return found;
+        }
+        return find(current->right, target);
+    }
+
+    void insertLeft(int target, int value) {
+        node* parent = find(root, target);
+        if (parent != nullptr && parent->left == nullptr) {
+            parent->left = new node(value);
+        }
+    }
+
+    void insertRight(int target, int value) {
+        node* parent = find(root, target);
+        if (parent != nullptr && parent->right == nullptr) {
+            parent->right = new node(value);
+        }
+    }
+
+    void inorder() {
+        node* stack[200];
+        int top = -1;
+        node* current = root;
+
+        while (current != nullptr || top >= 0) {
+            while (current != nullptr) {
+                stack[++top] = current;
+                current = current->left;
+            }
+
+            current = stack[top--]; // pop
+
+            std::cout << current->val << " "; // pop printed
+            current = current->right;
+        }
+
+        std::cout << std::endl;
+    }
+};
+
+int main() {
+    BinaryTree tree;
+
+    tree.setRoot(50);
+    tree.insertLeft(50, 30);
+    tree.insertRight(50, 70);
+    tree.insertLeft(30, 20);
+    tree.insertRight(30, 40);
+    tree.insertLeft(70, 60);
+    tree.insertRight(70, 80);
+
+    std::cout << "Inorder traversal: ";
+    tree.inorder();
+
+    return 0;
+}

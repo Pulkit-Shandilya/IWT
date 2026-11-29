@@ -66,4 +66,51 @@ struct node {
             return result;
         }
 
+        void BSTRemoveNode(struct node* root, int val) {
+            if (root == nullptr) {
+                return;
+            }
+            if (val < root->value) {
+                BSTRemoveNode(root->left, val);
+            } else if (val > root->value) {
+                BSTRemoveNode(root->right, val);
+            } else {
+                // Node to be deleted is found
+                if (root->left == nullptr && root->right == nullptr) {
+                    delete root;
+                    root = nullptr;
+                }
+                else if (root->left == nullptr)
+                {
+                    struct node* temp = root->right;
+                    delete root;
+                    root = temp;
+                }
+                else if (root-> right == nullptr){
+                    struct node* temp = root->left;
+                    delete root;
+                    root = temp;
+                }
+            }
+        }
+
+        void removeRootNode(struct node** root) {
+            if (*root == nullptr) {
+                return;
+            }
+            if ((*root)->left == nullptr && (*root)->right == nullptr) {
+                delete *root;
+                *root = nullptr;
+            }
+            else if ((*root)->left == nullptr) {
+                struct node* temp = (*root)->right;
+                delete *root;
+                *root = temp;
+            }
+            else if ((*root)->right == nullptr) {
+                struct node* temp = (*root)->left;
+                delete *root;
+                *root = temp;
+            }
+        }
     };
