@@ -68,6 +68,46 @@ public:
         return root;
     }
 
+    AVLNode* deleteNode(AVLNode* root, int value) {
+        if (root == nullptr) return nullptr;
+
+        if (value < root->value) {
+            root->left = deleteNode(root->left, value);
+        } else if (value > root->value) {
+            root->right = deleteNode(root->right, value);
+        } else {
+            if (root->left == nullptr || root->right == nullptr) {
+                AVLNode* child = root->left != nullptr ? root->left : root->right;
+                delete root;
+                return child;
+            }
+
+            AVLNode* successor = root->right;
+            while (successor->left != nullptr) {
+                successor = successor->left;
+            }
+            root->value = successor->value;
+            root->right = deleteNode(root->right, successor->value);
+        }
+
+        updateHeight(root);
+        int balance = balanceFactor(root);
+
+        if (balance > 1 && balanceFactor(root->left) >= 0)
+            return rotateRight(root);
+        if (balance > 1 && balanceFactor(root->left) < 0) {
+            root->left = rotateLeft(root->left);
+            return rotateRight(root);
+        }
+        if (balance < -1 && balanceFactor(root->right) <= 0)
+            return rotateLeft(root);
+        if (balance < -1 && balanceFactor(root->right) > 0) {
+            root->right = rotateRight(root->right);
+            return rotateLeft(root);
+        }
+        return root;
+    }
+
     void inorder(AVLNode* root) {
         if (root == nullptr) return;
         inorder(root->left);

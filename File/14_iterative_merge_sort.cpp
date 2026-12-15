@@ -5,72 +5,43 @@
 using namespace std;
 
 // Helper function to merge two sorted portions of the vector
-void merge(vector<int>& arr, int left, int mid, int right) {
-    
-    int n1 = mid - left + 1;
-    int n2 = right - mid;
-    
-    // Create temporary vectors 
-    // for left and right subarrays
-    vector<int> arr1(n1), arr2(n2);
-    
-    // Copy data to temporary vectors
-    for (int i = 0; i < n1; i++)
-        arr1[i] = arr[left + i];
-    for (int j = 0; j < n2; j++)
-        arr2[j] = arr[mid + 1 + j];
-    
-    int i = 0;    
-    int j = 0;    
-    int k = left; 
-    
-    // Merge the temp vectors back into arr
-    while (i < n1 && j < n2) {
-        if (arr1[i] <= arr2[j]) {
-            arr[k] = arr1[i];
-            i++;
+void merge(vector<int>& arr, vector<int>& temporary, int left, int mid, int right) {
+    int first = left;
+    int second = mid + 1;
+    int output = left;
+
+    while (first <= mid && second <= right) {
+        if (arr[first] <= arr[second]) {
+            temporary[output++] = arr[first++];
         } else {
-            arr[k] = arr2[j];
-            j++;
+            temporary[output++] = arr[second++];
         }
-        k++;
     }
-    
-    // Copy remaining elements of arr1[] if any
-    while (i < n1) {
-        arr[k] = arr1[i];
-        i++;
-        k++;
+    while (first <= mid) {
+        temporary[output++] = arr[first++];
     }
-    
-    // Copy remaining elements of arr2[] if any
-    while (j < n2) {
-        arr[k] = arr2[j];
-        j++;
-        k++;
+    while (second <= right) {
+        temporary[output++] = arr[second++];
+    }
+    for (int i = left; i <= right; ++i) {
+        arr[i] = temporary[i];
     }
 }
 
 // Main sorting function
 void mergeSort(vector<int>& arr) {
     int n = arr.size();
+    vector<int> temporary(n);
     
-    // Iterate through subarrays of increasing size
-    for (int currSize = 1; currSize <= n-1; 
-    currSize = 2*currSize) {
-        
-        // Pick starting points of different
-        // subarrays of current size
-        for (int leftStart = 0; leftStart < n-1; 
-        leftStart += 2*currSize) {
+
+    for (int currSize = 1; currSize <= n-1;currSize = 2*currSize) {
+
+        for (int leftStart = 0; leftStart < n-1;leftStart += 2*currSize) {
             
-            // Find endpoints of the subarrays to be merged
             int mid = min(leftStart + currSize - 1, n-1);
             int rightEnd = min(leftStart + 2*currSize - 1, n-1);
             
-            // Merge the subarrays arr[leftStart...mid]
-            // and arr[mid+1...rightEnd]
-            merge(arr, leftStart, mid, rightEnd);
+            merge(arr, temporary, leftStart, mid, rightEnd);
         }
     }
 }

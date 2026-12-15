@@ -1,8 +1,6 @@
 #include <iostream>
 
-struct RecursiveMergeSort {
-public:
-    void sort(int values[], int temporary[], int left, int right) {
+void sort(int values[], int temporary[], int left, int right) {
         if (left >= right) {
             return;
         }
@@ -13,7 +11,7 @@ public:
         merge(values, temporary, left, middle, right);
     }
 
-    void merge(int values[], int temporary[], int left, int middle, int right) {
+void merge(int values[], int temporary[], int left, int middle, int right) {
         int first = left;
         int second = middle + 1;
         int output = left;
@@ -35,7 +33,6 @@ public:
             values[i] = temporary[i];
         }
     }
-};
 
 int main() {
     int values[100], temporary[100], size;
@@ -51,8 +48,7 @@ int main() {
         std::cin >> values[i];
     }
 
-    RecursiveMergeSort program;
-    program.sort(values, temporary, 0, size - 1);
+    sort(values, temporary, 0, size - 1);
 
     std::cout << "Sorted: ";
     for (int i = 0; i < size; ++i) {
